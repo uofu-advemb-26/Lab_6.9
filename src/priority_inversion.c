@@ -16,11 +16,11 @@ static SemaphoreHandle_t sem;
 #define LOW_PRIORITY_TASK_PRIORITY(tskIDLE_PRIORITY + 1UL)
 #define MAIN_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
 #define PRIORITY_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
-
+// Activity 0: It would be able to grab it
 void high_priority_task(__unused void *params){
-        printf("High trying to run");
+    printf("High trying to run");
     
-    if(xSemaphoreTake(sem, (tickType_t)10) == pdTRUE)
+    if(xSemaphoreTake(sem, (tickType_t)10000) == pdTRUE)
     {
         printf("High Priority Task is now running"\n);
         vTaskDelay(1000 / portTICK_PERIOD_MS); // 1000 ms, 1000 clock ticks, a whole second
@@ -39,7 +39,10 @@ void high_priority_task(__unused void *params){
 
 void medium_priority_task(__unused void *params){
     printf("Med trying to run");
-   
+    low_priority_task(void *params);
+    while(1){
+
+    }
 }
 
 void low_priority_task(__unused void *params){
