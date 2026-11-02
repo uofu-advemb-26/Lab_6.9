@@ -20,7 +20,10 @@ static SemaphoreHandle_t sem;
 
 // Activity 0 predictions: Priority of medium task blocks low task
 //                          from finishing so when high tries to run
-                            it stalls on the semaphore.
+//                          it stalls on the semaphore.
+
+// Activity 1 prediction: Mutex adds priority inheritance and allows the
+//                        the high task to continue the low task until it can run.
 void high_priority_task(__unused void *params){
     printf("High trying to run");
     
@@ -89,7 +92,7 @@ int main(){
     stdio_init_all();
     sleep_ms(5000); // wait for tty
 
-    sem = xSemaphoreCreateBinary();
+    sem = xSemaphoreCreateMutex();
     xSemaphoreGive(sem);
 
 
