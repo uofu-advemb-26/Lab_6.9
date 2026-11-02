@@ -18,7 +18,9 @@ static SemaphoreHandle_t sem;
 #define PRIORITY_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
 
 
-// Activity 0: It would be able to grab it
+// Activity 0 predictions: Priority of medium task blocks low task
+//                          from finishing so when high tries to run
+                            it stalls on the semaphore.
 void high_priority_task(__unused void *params){
     printf("High trying to run");
     
