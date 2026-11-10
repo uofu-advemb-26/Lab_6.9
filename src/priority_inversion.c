@@ -5,8 +5,6 @@
 #include <semphr.h>
 
 #include "pico/stdlib.h"
-#include "pico/multicore.h"
-#include "pico/cyw43_arch.h"
 
 static SemaphoreHandle_t sem;
 
@@ -87,7 +85,8 @@ int main(){
     stdio_init_all();
     sleep_ms(5000); // wait for tty
 
-    sem = xSemaphoreCreateBinary();
+    //sem = xSemaphoreCreateBinary();
+    sem = xSemaphoreCreateMutex();
     xSemaphoreGive(sem);
 
 
