@@ -3,6 +3,19 @@ add_executable(hello_freertos
     hello_freertos.c
     )
 
+add_executable(priority_inversion
+    priority_inversion.c
+)
+
+target_link_libraries(priority_inversion PRIVATE
+  pico_stdlib
+  FreeRTOS-Kernel-Heap4
+)
+# USB serial so you can read the printf output from the Pico over USB
+pico_enable_stdio_uart(priority_inversion 0)
+pico_enable_stdio_usb(priority_inversion 1)
+pico_add_extra_outputs(priority_inversion)
+
 pico_set_program_name(hello_freertos "test")
 pico_set_program_version(hello_freertos "0.1")
 
@@ -36,3 +49,7 @@ find_program(PICOTOOL picotool)
 
 add_custom_target(flash ${PICOTOOL} load -f $<TARGET_FILE:hello_freertos> DEPENDS hello_freertos)
 add_custom_target(openocd_flash ${OPENOCD} -s ${OPENOCD_PATH} -f interface/cmsis-dap.cfg -f target/rp2040.cfg -c 'adapter speed 5000' -c program "$<TARGET_FILE:hello_freertos>" verify reset exit' DEPENDS hello_freertos)
+add_custom_target(flash_priority_inversion
+    ${PICOTOOL} load -f $<TARGET_FILE:priority_inversion>
+    DEPENDS priority_inversion
+)

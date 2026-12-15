@@ -8,7 +8,7 @@
 
 #include "FreeRTOS.h"
 #include "task.h"
-
+#include <semphr.h>
 #include "pico/stdlib.h"
 #include "pico/multicore.h"
 #include "pico/cyw43_arch.h"
